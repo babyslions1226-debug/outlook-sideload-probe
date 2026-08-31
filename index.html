@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>サイドロード確認</title>
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <style>
+      body { font-family: "Segoe UI", system-ui, sans-serif; margin: 0; padding: 16px; color: #242424; }
+      h1 { font-size: 16px; margin: 0 0 4px; }
+      .ok { color: #0f7b0f; font-weight: 600; }
+      .row { margin: 6px 0; font-size: 13px; }
+      .k { color: #616161; }
+      code { background: #f3f3f3; padding: 1px 4px; border-radius: 3px; }
+      .note { margin-top: 14px; font-size: 12px; color: #616161; }
+    </style>
+  </head>
+  <body>
+    <h1>AI返信アシスタント — サイドロード確認</h1>
+    <div id="status">Office.js を読み込み中…</div>
+    <div id="details" hidden>
+      <div class="row"><span class="k">Office.js:</span> <span id="ver"></span></div>
+      <div class="row"><span class="k">ホスト:</span> <span id="host"></span> / <span id="platform"></span></div>
+      <div class="row"><span class="k">メールコンテキスト:</span> <span id="ctx">確認中…</span></div>
+    </div>
+    <p class="note">
+      これは会社PCのOutlook on the webで<b>カスタムアドインを追加できるか</b>だけを確認する最小構成です。
+      AI・Microsoft Graph・認証は使っていません。権限は <code>ReadItem</code> のみ。送信は行いません。
+      メール本文・件名・宛先などの内容は読み取らず、どこにも送信しません。
+    </p>
+
+    <script>
+      Office.onReady(function (info) {
+        var s = document.getElementById("status");
+        s.innerHTML = '<span class="ok">✅ アドインは正常に読み込まれました。</span>';
+        document.getElementById("details").hidden = false;
+        document.getElementById("ver").textContent =
+          (Office.context && Office.context.diagnostics && Office.context.diagnostics.version) || "不明";
+        document.getElementById("host").textContent = (info && info.host) || "不明";
+        document.getElementById("platform").textContent = (info && info.platform) || "不明";
+        // Only check that a mail context object exists — no content is read.
+        var hasItem = !!(Office.context && Office.context.mailbox && Office.context.mailbox.item);
+        document.getElementById("ctx").textContent = hasItem ? "取得できました（内容は読みません）" : "なし";
+      });
+    </script>
+  </body>
+</html>
